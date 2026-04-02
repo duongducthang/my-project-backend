@@ -3,6 +3,7 @@ import { CreateCalorieLogDto } from './dto/create-calorie-log.dto';
 import { UpdateCalorieLogDto } from './dto/update-calorie-log.dto';
 export declare class CaloriesController {
     private readonly service;
+    [x: string]: any;
     constructor(service: CaloriesService);
     list(query: {
         page?: number;

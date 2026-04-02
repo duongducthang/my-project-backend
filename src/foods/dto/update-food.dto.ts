@@ -29,7 +29,7 @@ export class UpdateFoodDto {
   @IsNumber()
   kcal?: number;
 
-  // Replace details completely (simple + predictable for FE)
+
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })

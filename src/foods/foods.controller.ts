@@ -8,7 +8,7 @@ import { UpdateFoodDto } from "./dto/update-food.dto";
 export class FoodsController {
   constructor(private readonly foods: FoodsService) {}
 
-  // Public endpoints (FE Blog can call without login)
+  
   @Get()
   list(
   @Query("category") category?: string,
@@ -25,8 +25,6 @@ export class FoodsController {
   get(@Param("id") id: string) {
     return this.foods.get(id);
   }
-
-  // Write endpoints (keep simple: any authenticated user)
   @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() dto: CreateFoodDto) {

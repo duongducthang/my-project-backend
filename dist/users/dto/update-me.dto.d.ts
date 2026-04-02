@@ -4,9 +4,10 @@ export declare class UpdateMeDto {
     fullName?: string;
     phone?: string;
     gender?: string;
-    birthday?: string;
+    birthday?: Date;
     province?: string;
     district?: string;
     address?: string;
     avatar?: string;
+    age?: number;
 }

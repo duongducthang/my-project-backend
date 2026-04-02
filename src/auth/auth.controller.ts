@@ -9,13 +9,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(private readonly authService: AuthService, private readonly usersService: UsersService) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
@@ -24,9 +25,11 @@ export class AuthController {
   }
 
   @Get('profile')
-  @UseGuards(JwtAuthGuard) // 🔥 QUAN TRỌNG
+  @UseGuards(JwtAuthGuard) 
   profile(@Req() req: any) {
-    return req.user;
+    // console.log(req.user);
+    // return req.user
+    return this.usersService.getById(req.user.userId)
   }
 
   @Post('login')

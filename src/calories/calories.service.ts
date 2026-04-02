@@ -21,7 +21,7 @@ export class CaloriesService {
 
     const [logs, total] = await Promise.all([
       this.prisma.calorieLog.findMany({
-        orderBy: { date: 'desc' }, // ✅ OK vì schema có
+        orderBy: { date: 'desc' }, 
         skip: (page - 1) * limit,
         take: limit,
       }),
@@ -38,7 +38,7 @@ export class CaloriesService {
     };
   }
 
-  // Thêm findOne vào CaloriesService
+  
   async findOne(id: string) {
     const log = await this.prisma.calorieLog.findUnique({
       where: { id },
@@ -51,7 +51,6 @@ export class CaloriesService {
     return this.toFeLog(log);
   }
 
-  // Thêm create vào CaloriesService
 
   async create(dto: CreateCalorieLogDto) {
   if (!dto.food || dto.kcal === undefined || dto.kcal === null) {

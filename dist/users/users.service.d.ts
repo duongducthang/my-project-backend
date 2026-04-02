@@ -4,20 +4,20 @@ import { ChangePasswordDto } from "./dto/change-password.dto";
 import { AddressDto } from "./dto/address.dto";
 export declare class UsersService {
     private readonly prisma;
-    [x: string]: any;
     constructor(prisma: PrismaService);
     create(dto: any): Promise<{
-        id: string;
-        userName: string | null;
-        fullName: string | null;
-        birthday: string | null;
-        email: string;
-        phone: string | null;
-        gender: string | null;
-        avatar: string | null;
-        age: number | null;
-        passwordHash: string;
-        createdAt: Date;
+        user: {
+            id: any;
+            email: any;
+            userName: any;
+            fullName: any;
+            phone: any;
+            gender: any;
+            birthday: any;
+            avatar: any;
+            age: any;
+            createdAt: any;
+        };
     }>;
     deleteUser(id: string): Promise<{
         message: string;
@@ -36,15 +36,15 @@ export declare class UsersService {
             age: any;
             createdAt: any;
         };
-        addresses: {
+        addresses: (import("@prisma/client/runtime").GetResult<{
             id: string;
             userId: string;
             name: string;
             phone: string;
-            createdAt: Date;
             fullAddress: string;
             isDefault: boolean;
-        }[];
+            createdAt: Date;
+        }, unknown> & {})[];
     }>;
     getById(id: string): Promise<{
         user: {
@@ -59,17 +59,17 @@ export declare class UsersService {
             age: any;
             createdAt: any;
         };
-        addresses: {
+        addresses: (import("@prisma/client/runtime").GetResult<{
             id: string;
             userId: string;
             name: string;
             phone: string;
-            createdAt: Date;
             fullAddress: string;
             isDefault: boolean;
-        }[];
+            createdAt: Date;
+        }, unknown> & {})[];
     }>;
-    update(id: string, dto: UpdateMeDto): Promise<{
+    update(userId: string, dto: UpdateMeDto): Promise<{
         user: {
             id: any;
             email: any;
@@ -99,47 +99,47 @@ export declare class UsersService {
         createdAt: any;
     }[]>;
     listAddresses(userId: string): Promise<{
-        addresses: {
+        addresses: (import("@prisma/client/runtime").GetResult<{
             id: string;
             userId: string;
             name: string;
             phone: string;
-            createdAt: Date;
             fullAddress: string;
             isDefault: boolean;
-        }[];
+            createdAt: Date;
+        }, unknown> & {})[];
     }>;
     createAddress(userId: string, dto: AddressDto): Promise<{
-        address: {
+        address: import("@prisma/client/runtime").GetResult<{
             id: string;
             userId: string;
             name: string;
             phone: string;
-            createdAt: Date;
             fullAddress: string;
             isDefault: boolean;
-        };
+            createdAt: Date;
+        }, unknown> & {};
     }>;
     updateAddress(userId: string, addressId: string, dto: Partial<AddressDto>): Promise<{
-        address: {
+        address: import("@prisma/client/runtime").GetResult<{
             id: string;
             userId: string;
             name: string;
             phone: string;
-            createdAt: Date;
             fullAddress: string;
             isDefault: boolean;
-        };
+            createdAt: Date;
+        }, unknown> & {};
     }>;
-    getAddressById(userId: string, addressId: string): Promise<{
+    getAddressById(userId: string, addressId: string): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         name: string;
         phone: string;
-        createdAt: Date;
         fullAddress: string;
         isDefault: boolean;
-    }>;
+        createdAt: Date;
+    }, unknown> & {}>;
     deleteAddress(userId: string, addressId: string): Promise<{
         ok: boolean;
     }>;

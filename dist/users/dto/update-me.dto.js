@@ -22,6 +22,7 @@ class UpdateMeDto {
     district;
     address;
     avatar;
+    age;
 }
 exports.UpdateMeDto = UpdateMeDto;
 __decorate([
@@ -52,7 +53,7 @@ __decorate([
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Matches)(/^\d{4}-\d{2}-\d{2}$/),
-    __metadata("design:type", String)
+    __metadata("design:type", Date)
 ], UpdateMeDto.prototype, "birthday", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
@@ -74,4 +75,9 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateMeDto.prototype, "avatar", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Number)
+], UpdateMeDto.prototype, "age", void 0);
 //# sourceMappingURL=update-me.dto.js.map

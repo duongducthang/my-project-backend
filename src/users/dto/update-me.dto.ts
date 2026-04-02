@@ -23,7 +23,7 @@ export class UpdateMeDto {
 
   @IsOptional()
   @Matches(/^\d{4}-\d{2}-\d{2}$/)
-  birthday?: string;
+  birthday?: Date;
 
   @IsOptional()
   @IsString()
@@ -40,6 +40,10 @@ export class UpdateMeDto {
   @IsOptional()
   @IsString()
   avatar?: string;
+
+  @IsOptional()
+  @IsString()
+  age?: number;
 
 }
 

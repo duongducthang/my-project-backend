@@ -27,7 +27,7 @@ export class AuthService {
     private readonly jwt: JwtService
   ) {}
 
-  // ================= REGISTER =================
+  
   async register(dto: RegisterDto) {
     const email = dto.email.toLowerCase();
 
@@ -36,7 +36,7 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.password, 10);
 
-    // Tính tuổi nếu có ngày sinh
+    
     let age: number | null = null;
     if (dto.birthday) {
       const birthYear = parseInt(dto.birthday.split("-")[0]);
@@ -58,7 +58,7 @@ export class AuthService {
       },
     });
 
-    // Tạo địa chỉ mặc định nếu có thông tin địa chỉ
+  
     if (dto.province || dto.district || dto.address) {
       const fullAddress = [dto.address, dto.district, dto.province]
         .filter(Boolean)
@@ -81,13 +81,13 @@ export class AuthService {
     };
 
     return {
-      access_token: this.jwt.sign(payload, { expiresIn: "15m" }),
+      access_token: this.jwt.sign(payload, { expiresIn: "1d" }),
       refresh_token: this.jwt.sign(payload, { expiresIn: "7d" }),
       user: publicUser(user),
     };
   }
 
-  // ================= LOGIN =================
+  
   async login(dto: LoginDto) {
     const email = dto.email.toLowerCase();
 
@@ -103,7 +103,7 @@ export class AuthService {
     };
 
     return {
-      access_token: this.jwt.sign(payload, { expiresIn: "15m" }),
+      access_token: this.jwt.sign(payload, { expiresIn: "7d" }),
 
       refresh_token: this.jwt.sign(payload, { expiresIn: "7d" }),
 
@@ -111,7 +111,7 @@ export class AuthService {
     };
   }
 
-  // ================= REFRESH =================
+  
   async refresh(refreshToken: string) {
     try {
       const payload = this.jwt.verify(refreshToken);

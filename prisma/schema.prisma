@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb" // Hoặc "postgresql" tùy theo DB bạn dùng
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
@@ -19,9 +19,11 @@ model User {
   age          Int?
   passwordHash String
   healthMetrics HealthMetric[]
-  addresses    Address[]      // Thêm để sửa lỗi users.service
+  addresses    Address[]      
   createdAt    DateTime       @default(now())
 }
+
+
 
 model Food {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
@@ -32,7 +34,7 @@ model Food {
   fullDesc  String?
   imageUrl  String?
   details   Json?
-  createdAt DateTime @default(now()) // Thêm để sửa lỗi foods.service
+  createdAt DateTime @default(now()) 
 }
 
 model HealthMetric {
@@ -45,7 +47,7 @@ model HealthMetric {
   date   DateTime @default(now())
 }
 
-model CalorieLog { // Thêm model này để sửa lỗi calories.service
+model CalorieLog {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   userId    String?  @db.ObjectId
   foodName  String
@@ -56,7 +58,7 @@ model CalorieLog { // Thêm model này để sửa lỗi calories.service
   createdAt DateTime @default(now())
 }
 
-model Address { // Thêm model này để sửa lỗi users.service
+model Address { 
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   userId    String   @db.ObjectId
   user      User     @relation(fields: [userId], references: [id])

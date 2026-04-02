@@ -5,19 +5,19 @@ import { UpdateCalorieLogDto } from './dto/update-calorie-log.dto';
 
 @Controller('calories')
 export class CaloriesController {
+  [x: string]: any;
   constructor(private readonly service: CaloriesService) {}
 
-  // Lấy tất cả: GET /api/calories/logs
+  
   @Get('logs')
   list(@Query() query: { page?: number; limit?: number }) {
     return this.service.list(query);
   }
 
-  // THÊM MỚI: Lấy chi tiết 1 bản ghi: GET /api/calories/logs/:id
-  // Đây là lý do bạn bị 404 khi gọi GET với ID
+  
   @Get('logs/:id')
   getOne(@Param('id') id: string) {
-    return this.service.findOne(id); // Giả sử service có hàm findOne
+    return this.service.findOne(id); 
   }
   
 

@@ -10,7 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 export class HealthService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // 1. Lấy tất cả
+  
   async findAll(userId: string) {
     return this.prisma.healthMetric.findMany({
       where: { userId },
@@ -18,12 +18,12 @@ export class HealthService {
     });
   }
 
-  // 2. Lấy 1 (FIX QUAN TRỌNG)
+  
   async findOne(userId: string, id: string) {
     const record = await this.prisma.healthMetric.findFirst({
       where: {
         id,
-        userId, // 🔥 GỘP CHECK Ở ĐÂY
+        userId, 
       },
     });
 
@@ -34,7 +34,7 @@ export class HealthService {
     return record;
   }
 
-  // 3. Create
+  
   async create(userId: string, dto: any) {
     const weight = Number(dto.weight);
     const height = Number(dto.height);
@@ -58,7 +58,7 @@ export class HealthService {
     });
   }
 
-  // 4. Update (FIX)
+  
   async update(userId: string, id: string, dto: any) {
     if (!dto) {
       throw new BadRequestException('Dữ liệu không được để trống');
@@ -85,7 +85,7 @@ export class HealthService {
     });
   }
 
-  // 5. Delete (FIX)
+  
   async remove(userId: string, id: string) {
     const record = await this.prisma.healthMetric.findFirst({
       where: {

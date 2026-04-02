@@ -6,56 +6,56 @@ export declare class FoodsService {
         category?: string;
         search?: string;
     }): Promise<{
-        foods: {
+        foods: (import("@prisma/client/runtime").GetResult<{
             id: string;
-            desc: string | null;
-            createdAt: Date;
-            fullDesc: string | null;
             title: string;
+            desc: string | null;
             kcal: number;
             category: string;
+            fullDesc: string | null;
             imageUrl: string | null;
-            details: import("@prisma/client/runtime/library").JsonValue | null;
-        }[];
+            details: import(".prisma/client").Prisma.JsonValue | null;
+            createdAt: Date;
+        }, unknown> & {})[];
     }>;
     get(id: string): Promise<{
-        food: {
+        food: import("@prisma/client/runtime").GetResult<{
             id: string;
-            desc: string | null;
-            createdAt: Date;
-            fullDesc: string | null;
             title: string;
+            desc: string | null;
             kcal: number;
             category: string;
+            fullDesc: string | null;
             imageUrl: string | null;
-            details: import("@prisma/client/runtime/library").JsonValue | null;
-        };
+            details: import(".prisma/client").Prisma.JsonValue | null;
+            createdAt: Date;
+        }, unknown> & {};
     }>;
     create(dto: any): Promise<{
-        food: {
+        food: import("@prisma/client/runtime").GetResult<{
             id: string;
-            desc: string | null;
-            createdAt: Date;
-            fullDesc: string | null;
             title: string;
+            desc: string | null;
             kcal: number;
             category: string;
+            fullDesc: string | null;
             imageUrl: string | null;
-            details: import("@prisma/client/runtime/library").JsonValue | null;
-        };
+            details: import(".prisma/client").Prisma.JsonValue | null;
+            createdAt: Date;
+        }, unknown> & {};
     }>;
     update(id: string, dto: any): Promise<{
-        food: {
+        food: import("@prisma/client/runtime").GetResult<{
             id: string;
-            desc: string | null;
-            createdAt: Date;
-            fullDesc: string | null;
             title: string;
+            desc: string | null;
             kcal: number;
             category: string;
+            fullDesc: string | null;
             imageUrl: string | null;
-            details: import("@prisma/client/runtime/library").JsonValue | null;
-        };
+            details: import(".prisma/client").Prisma.JsonValue | null;
+            createdAt: Date;
+        }, unknown> & {};
     }>;
     remove(id: string): Promise<{
         message: string;

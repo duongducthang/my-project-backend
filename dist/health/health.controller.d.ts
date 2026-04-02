@@ -6,44 +6,44 @@ export declare class HealthController {
         ok: boolean;
         uptime: number;
     };
-    getHistory(req: any): Promise<{
+    getHistory(req: any): Promise<(import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         weight: number;
         height: number | null;
         bmi: number | null;
         date: Date;
-    }[]>;
-    getDetail(req: any, id: string): Promise<{
+    }, unknown> & {})[]>;
+    getDetail(req: any, id: string): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         weight: number;
         height: number | null;
         bmi: number | null;
         date: Date;
-    }>;
-    trackBMI(req: any, data: any): Promise<{
+    }, unknown> & {}>;
+    trackBMI(req: any, data: any): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         weight: number;
         height: number | null;
         bmi: number | null;
         date: Date;
-    }>;
-    updateHealth(req: any, id: string, data: any): Promise<{
+    }, unknown> & {}>;
+    updateHealth(req: any, id: string, data: any): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         weight: number;
         height: number | null;
         bmi: number | null;
         date: Date;
-    }>;
-    deleteHealth(req: any, id: string): Promise<{
+    }, unknown> & {}>;
+    deleteHealth(req: any, id: string): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         userId: string;
         weight: number;
         height: number | null;
         bmi: number | null;
         date: Date;
-    }>;
+    }, unknown> & {}>;
 }

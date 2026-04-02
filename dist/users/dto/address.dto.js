@@ -20,17 +20,17 @@ class AddressDto {
 exports.AddressDto = AddressDto;
 __decorate([
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(1),
+    (0, class_validator_1.IsNotEmpty)({ message: 'Tên địa chỉ không được để trống' }),
     __metadata("design:type", String)
 ], AddressDto.prototype, "name", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(1),
+    (0, class_validator_1.IsNotEmpty)({ message: 'Số điện thoại không được để trống' }),
     __metadata("design:type", String)
 ], AddressDto.prototype, "phone", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(1),
+    (0, class_validator_1.IsNotEmpty)({ message: 'Địa chỉ không được để trống' }),
     __metadata("design:type", String)
 ], AddressDto.prototype, "fullAddress", void 0);
 __decorate([

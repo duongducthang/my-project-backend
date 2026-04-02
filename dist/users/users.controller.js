@@ -24,11 +24,17 @@ let UsersController = class UsersController {
     constructor(users) {
         this.users = users;
     }
-    async create(createUserDto) {
-        return this.users.create(createUserDto);
+    findAll() {
+        return this.users.findAll();
     }
     me(req) {
         return this.users.me(req.user.userId);
+    }
+    getById(id) {
+        return this.users.getById(id);
+    }
+    async create(createUserDto) {
+        return this.users.create(createUserDto);
     }
     updateMe(req, dto) {
         return this.users.update(req.user.userId, dto);
@@ -37,16 +43,11 @@ let UsersController = class UsersController {
         return this.users.update(id, dto);
     }
     changePassword(req, dto) {
+        console.log("body >>> ", dto);
         return this.users.changePassword(req.user.userId, dto);
-    }
-    getById(id) {
-        return this.users.getById(id);
     }
     deleteUser(id) {
         return this.users.deleteUser(id);
-    }
-    findAll() {
-        return this.users.findAll();
     }
     listAddresses(req) {
         return this.users.listAddresses(req.user.userId);
@@ -55,7 +56,8 @@ let UsersController = class UsersController {
         return this.users.getAddressById(req.user.userId, id);
     }
     createAddress(req, dto) {
-        return this.users.createAddress(req.user.userId, dto);
+        const userId = req.user.userId;
+        return this.users.createAddress(userId, dto);
     }
     updateAddress(req, id, dto) {
         return this.users.updateAddress(req.user.userId, id, dto);
@@ -66,12 +68,11 @@ let UsersController = class UsersController {
 };
 exports.UsersController = UsersController;
 __decorate([
-    (0, common_1.Post)(),
-    __param(0, (0, common_1.Body)()),
+    (0, common_1.Get)(),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
-    __metadata("design:returntype", Promise)
-], UsersController.prototype, "create", null);
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)("me"),
     __param(0, (0, common_1.Req)()),
@@ -79,6 +80,20 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "me", null);
+__decorate([
+    (0, common_1.Get)(":id"),
+    __param(0, (0, common_1.Param)("id")),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "getById", null);
+__decorate([
+    (0, common_1.Post)(),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)("me"),
     __param(0, (0, common_1.Req)()),
@@ -104,25 +119,12 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "changePassword", null);
 __decorate([
-    (0, common_1.Get)(":id"),
-    __param(0, (0, common_1.Param)("id")),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], UsersController.prototype, "getById", null);
-__decorate([
     (0, common_1.Delete)(":id"),
     __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "deleteUser", null);
-__decorate([
-    (0, common_1.Get)(),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], UsersController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)("me/addresses"),
     __param(0, (0, common_1.Req)()),

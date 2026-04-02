@@ -13,18 +13,18 @@ exports.UsersService = void 0;
 const common_1 = require("@nestjs/common");
 const bcrypt = require("bcryptjs");
 const prisma_service_1 = require("../prisma/prisma.service");
-function publicUser(u) {
+function publicUser(user) {
     return {
-        id: u.id,
-        email: u.email,
-        userName: u.userName,
-        fullName: u.fullName,
-        phone: u.phone,
-        gender: u.gender,
-        birthday: u.birthday,
-        avatar: u.avatar,
-        age: u.age,
-        createdAt: u.createdAt,
+        id: user.id,
+        email: user.email,
+        userName: user.userName,
+        fullName: user.fullName,
+        phone: user.phone,
+        gender: user.gender,
+        birthday: user.birthday,
+        avatar: user.avatar,
+        age: user.age,
+        createdAt: user.createdAt,
     };
 }
 let UsersService = class UsersService {
@@ -34,27 +34,28 @@ let UsersService = class UsersService {
     }
     async create(dto) {
         const passwordHash = await bcrypt.hash(dto.password, 10);
-        return await this.prisma.user.create({
+        const user = await this.prisma.user.create({
             data: {
                 email: dto.email,
                 userName: dto.userName,
-                passwordHash: passwordHash,
+                passwordHash,
             },
         });
+        return { user: publicUser(user) };
     }
     async deleteUser(id) {
         const user = await this.prisma.user.findUnique({
             where: { id },
         });
         if (!user) {
-            throw new common_1.NotFoundException("Không tìm thấy người dùng để xóa");
+            throw new common_1.NotFoundException("Không tìm thấy người dùng");
         }
         await this.prisma.user.delete({
             where: { id },
         });
         return {
             message: "Xóa người dùng thành công",
-            ok: true
+            ok: true,
         };
     }
     async me(userId) {
@@ -75,7 +76,7 @@ let UsersService = class UsersService {
     }
     async getById(id) {
         const user = await this.prisma.user.findUnique({
-            where: { id: id },
+            where: { id },
             include: {
                 addresses: true,
             },
@@ -88,21 +89,26 @@ let UsersService = class UsersService {
             addresses: user.addresses,
         };
     }
-    async update(id, dto) {
+    async update(userId, dto) {
+        const data = {
+            email: dto.email,
+            userName: dto.userName,
+            fullName: dto.fullName,
+            phone: dto.phone,
+            gender: dto.gender,
+            birthday: dto.birthday,
+            avatar: dto.avatar,
+        };
+        Object.keys(data).forEach((key) => data[key] === undefined && delete data[key]);
+        if (dto.birthday) {
+            const birthDate = new Date(dto.birthday);
+            if (!isNaN(birthDate.getTime())) {
+                data.age = new Date().getFullYear() - birthDate.getFullYear();
+            }
+        }
         const user = await this.prisma.user.update({
-            where: { id: id },
-            data: {
-                ...(dto.email && { email: dto.email }),
-                ...(dto.userName && { userName: dto.userName }),
-                ...(dto.fullName && { fullName: dto.fullName }),
-                ...(dto.phone && { phone: dto.phone }),
-                ...(dto.gender && { gender: dto.gender }),
-                ...(dto.birthday && { birthday: dto.birthday }),
-                ...(dto.avatar && { avatar: dto.avatar }),
-                ...(dto.birthday && {
-                    age: Math.max(0, new Date().getFullYear() - Number(dto.birthday.split("-")[0] || new Date().getFullYear())),
-                }),
-            },
+            where: { id: userId },
+            data,
         });
         return { user: publicUser(user) };
     }
@@ -112,8 +118,8 @@ let UsersService = class UsersService {
         });
         if (!user)
             throw new common_1.NotFoundException("Not found");
-        const ok = await bcrypt.compare(dto.currentPassword, user.passwordHash);
-        if (!ok) {
+        const isMatch = await bcrypt.compare(dto.currentPassword, user.passwordHash);
+        if (!isMatch) {
             throw new common_1.BadRequestException("Sai mật khẩu hiện tại");
         }
         if (dto.currentPassword === dto.newPassword) {
@@ -128,9 +134,9 @@ let UsersService = class UsersService {
     }
     async findAll() {
         const users = await this.prisma.user.findMany({
-            include: { addresses: true }
+            include: { addresses: true },
         });
-        return users.map(user => publicUser(user));
+        return users.map((user) => publicUser(user));
     }
     async listAddresses(userId) {
         const addresses = await this.prisma.address.findMany({
@@ -172,16 +178,16 @@ let UsersService = class UsersService {
                 data: { isDefault: false },
             });
         }
+        const data = {
+            name: dto.name,
+            phone: dto.phone,
+            fullAddress: dto.fullAddress,
+            isDefault: dto.isDefault,
+        };
+        Object.keys(data).forEach((key) => data[key] === undefined && delete data[key]);
         const address = await this.prisma.address.update({
             where: { id: addressId },
-            data: {
-                ...(dto.name && { name: dto.name }),
-                ...(dto.phone && { phone: dto.phone }),
-                ...(dto.fullAddress && { fullAddress: dto.fullAddress }),
-                ...(dto.isDefault !== undefined && {
-                    isDefault: dto.isDefault,
-                }),
-            },
+            data,
         });
         return { address };
     }
@@ -189,15 +195,14 @@ let UsersService = class UsersService {
         if (!addressId) {
             throw new common_1.BadRequestException("Address ID không được để trống");
         }
-        const cleanAddressId = addressId.trim();
         const address = await this.prisma.address.findFirst({
             where: {
-                id: cleanAddressId,
-                userId: userId,
+                id: addressId.trim(),
+                userId,
             },
         });
         if (!address) {
-            throw new common_1.NotFoundException(`Không tìm thấy địa chỉ với ID: ${cleanAddressId}`);
+            throw new common_1.NotFoundException("Không tìm thấy địa chỉ");
         }
         return address;
     }

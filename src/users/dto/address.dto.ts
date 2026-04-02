@@ -1,17 +1,17 @@
-import { IsBoolean, IsOptional, IsString, MinLength } from "class-validator";
+import { IsString, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator';
 
 export class AddressDto {
   @IsString()
-  @MinLength(1)
+  @IsNotEmpty({ message: 'Tên địa chỉ không được để trống' })
   name!: string;
 
   @IsString()
-  @MinLength(1)
+  @IsNotEmpty({ message: 'Số điện thoại không được để trống' })
   phone!: string;
 
   @IsString()
-  @MinLength(1)
-  fullAddress!: string;   
+  @IsNotEmpty({ message: 'Địa chỉ không được để trống' })
+  fullAddress!: string;
 
   @IsOptional()
   @IsBoolean()

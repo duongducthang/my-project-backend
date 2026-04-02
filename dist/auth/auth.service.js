@@ -79,7 +79,7 @@ let AuthService = class AuthService {
             email: user.email,
         };
         return {
-            access_token: this.jwt.sign(payload, { expiresIn: "15m" }),
+            access_token: this.jwt.sign(payload, { expiresIn: "1d" }),
             refresh_token: this.jwt.sign(payload, { expiresIn: "7d" }),
             user: publicUser(user),
         };
@@ -97,7 +97,7 @@ let AuthService = class AuthService {
             email: user.email,
         };
         return {
-            access_token: this.jwt.sign(payload, { expiresIn: "15m" }),
+            access_token: this.jwt.sign(payload, { expiresIn: "7d" }),
             refresh_token: this.jwt.sign(payload, { expiresIn: "7d" }),
             user: publicUser(user),
         };

@@ -12,7 +12,6 @@ export class FoodsService {
 
     if (query.search) {
       where.OR = [
-        // Dùng 'title' và 'fullDesc' để khớp với Schema mới nhất
         { title: { contains: query.search, mode: "insensitive" } },
         { desc: { contains: query.search, mode: "insensitive" } },
         { fullDesc: { contains: query.search, mode: "insensitive" } },
@@ -42,11 +41,11 @@ export class FoodsService {
       data: {
         title: dto.title,
         desc: dto.desc,
-        kcal: Number(dto.kcal) || 0, // Đảm bảo kcal là số
+        kcal: Number(dto.kcal) || 0, 
         category: dto.category,
-        fullDesc: dto.fullDesc,    // Sửa từ 'desc' thành 'fullDesc'
+        fullDesc: dto.fullDesc,    
         imageUrl: dto.imageUrl,
-        details: dto.details,      // Kiểu Json trong Schema sẽ nhận được mảng/object
+        details: dto.details,      
       },
     });
 
